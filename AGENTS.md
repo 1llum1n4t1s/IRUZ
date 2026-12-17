@@ -5,7 +5,7 @@
 ## 技術構成と配置
 
 - Windows x64 向けの .NET 11 / Avalonia 12 / CommunityToolkit.Mvvm / Velopack による Native AOT デスクトップアプリ。各ファイル・フォルダーの責務は [docs/design/components.md](docs/design/components.md) を参照する。
-- `tests/IRUZ.Tests/` は xUnit 4 / MTP v2 と Avalonia Headless の回帰テスト。製品ページと中継 Worker は隣接する `../vps-web/` で独立して管理する。
+- `tests/IRUZ.Tests/` は xUnit 4 / MTP v2 と Avalonia Headless の回帰テスト。製品ページと中継 Worker は隣接する `../Web/` で独立して管理する。
 
 ## 実装規約
 
