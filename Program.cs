@@ -45,7 +45,14 @@ internal sealed class Program
 
         // Velopack のブートストラップを最初に実行する。
         // インストール・アップデート引数の処理が必要なため、多重起動チェックより前に呼ぶ。
-        VelopackApp.Build().Run();
+        VelopackApp.Build()
+            .OnBeforeUninstallFastCallback(_ =>
+            {
+                // アンインストール後に削除済み EXE への参照を残さないよう、
+                // HKCU の Run キーに登録した自動起動を同期的に解除する。
+                StartupRegistration.SetEnabled(false);
+            })
+            .Run();
 
         // 更新後の再起動で引き継いだ復帰要求はアプリ引数から除き、UI 登録まで保留する。
         var applicationArgs = PrepareApplicationArguments(args, RestoreCoordinator);
