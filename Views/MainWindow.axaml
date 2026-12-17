@@ -29,10 +29,12 @@
             <ExperimentalAcrylicBorder.Material>
                 <ExperimentalAcrylicMaterial
                     BackgroundSource="Digger"
-                    TintOpacity="0.4"
                     TintColor="{DynamicResource Color.Window}" />
             </ExperimentalAcrylicBorder.Material>
         </ExperimentalAcrylicBorder>
+
+        <!--  テーマ色の膜。透け具合は Lhamiel と揃える  -->
+        <Border Background="{DynamicResource Brush.Window}" IsHitTestVisible="False" Opacity="0.5" />
 
         <!--  コンテンツ（上マージンは拡張タイトルバー 32px を避ける）  -->
         <StackPanel Margin="16,40,16,16">
